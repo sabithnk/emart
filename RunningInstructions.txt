@@ -1,0 +1,89 @@
+***************Common Steps for Admin/Store/Website*************** 
+Create DB emart_admin
+Import emart_admin_database.sql
+
+* Repeat for above 2 steps for store and website also (emart_store, emart_website)
+
+Update ENV with below:
+	APP_NAME=eMart_Admin
+	APP_ENV=local
+	APP_KEY=base64:your-32-character-key-here
+	APP_DEBUG=true
+	APP_URL=http://localhost:8000
+
+	DB_CONNECTION=mysql
+	DB_HOST=127.0.0.1
+	DB_PORT=3306
+	DB_DATABASE=emart_admin
+	DB_USERNAME=your_username
+	DB_PASSWORD=your_password
+
+	CACHE_DRIVER=file
+	SESSION_DRIVER=file
+	QUEUE_DRIVER=sync
+
+	FIREBASE_APIKEY=AIzaSyAE9FwFeYs9if5pwQmxntD_JXyZ1UOpqAU
+	FIREBASE_AUTH_DOMAIN=reeloyal-922fa.firebaseapp.com
+	FIREBASE_DATABASE_URL=https://reeloyal-922fa-default-rtdb.firebaseio.com
+	FIREBASE_PROJECT_ID=reeloyal-922fa
+	FIREBASE_STORAGE_BUCKET=reeloyal-922fa.firebasestorage.app
+	FIREBASE_MESSAAGING_SENDER_ID=266496162455
+	FIREBASE_APP_ID=1:266496162455:web:9f7f613e93ce3869ab87d2
+	FIREBASE_MEASUREMENT_ID=G-E897NTJZKM
+
+
+const firebaseConfig = {
+
+  apiKey: "AIzaSyAE9FwFeYs9if5pwQmxntD_JXyZ1UOpqAU",
+
+  authDomain: "reeloyal-922fa.firebaseapp.com",
+
+  databaseURL: "https://reeloyal-922fa-default-rtdb.firebaseio.com",
+
+  projectId: "reeloyal-922fa",
+
+  storageBucket: "reeloyal-922fa.firebasestorage.app",
+
+  messagingSenderId: "266496162455",
+
+  appId: "1:266496162455:web:9f7f613e93ce3869ab87d2",
+
+  measurementId: "G-E897NTJZKM"
+
+};
+
+
+
+
+
+*********************Admin Panel****************
+
+cd '.\web\Admin Panel\'    
+php artisan key:generate 
+composer install       (Delete composer.lock file before running command)   
+npm install   
+npm run dev  
+php artisan serve   
+
+
+http://localhost:8000/
+admin@emart.com
+12345678
+
+
+***************** Store Panel*****************
+
+cd '.\web\Store Panel\'    
+php artisan key:generate 
+composer install       (Delete composer.lock file before running command)   
+npm install   
+npm run dev  
+php artisan serve   
+
+http://localhost:8000/
+sabith.naduvilakath@gmail.com
+12345678
+
+
+Just run below command from corresponding folders to run each panels, once setup is done 
+php artisan serve
